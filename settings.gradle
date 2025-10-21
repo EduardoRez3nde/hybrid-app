@@ -16,8 +16,8 @@ include(
         "vehicle-service",
         "driver-service",
         "matchmaking-service",
-        "notification-service"
+        "notification-service",
+        "optimization-service"
 //        "delivery-service",
-//        "notification-service",
 //        "payment-service"
 )
