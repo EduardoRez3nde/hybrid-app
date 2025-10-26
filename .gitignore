@@ -51,4 +51,4 @@ Thumbs.db
 # -------------------------
 anotacoes.md
 secrets
-notification-service/secrets
+notification-service/secretsrouting-service/import/*.csv
