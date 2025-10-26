@@ -1,0 +1,3 @@
+CREATE CONSTRAINT node_osmid_unique IF NOT EXISTS
+FOR (n:Node)
+REQUIRE (n.osmid) IS UNIQUE;

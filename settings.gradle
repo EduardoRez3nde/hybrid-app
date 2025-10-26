@@ -17,7 +17,7 @@ include(
         "driver-service",
         "matchmaking-service",
         "notification-service",
-        "optimization-service"
+        "routing-service"
 //        "delivery-service",
 //        "payment-service"
 )

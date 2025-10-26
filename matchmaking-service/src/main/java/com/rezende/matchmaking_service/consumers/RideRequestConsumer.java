@@ -1,8 +1,6 @@
 package com.rezende.matchmaking_service.consumers;
 
-import com.rezende.matchmaking_service.dto.ActiveDriverDTO;
 import com.rezende.matchmaking_service.dto.RideRequestedEventDTO;
-import com.rezende.matchmaking_service.enums.OperationalStatus;
 import com.rezende.matchmaking_service.services.MatchmakingService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;

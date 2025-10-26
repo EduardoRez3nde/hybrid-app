@@ -264,6 +264,26 @@ services:
     volumes:
       - pg-data-notification-service:/var/lib/postgresql/data
 
+  routing-service:
+    build: ./routing-service
+    container_name: routing-service
+    environment:
+      - SPRING_CONFIG_IMPORT=configserver:http://config-server:8888
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-server:8761/eureka/
+      - SPRING_CLOUD_CONFIG_LABEL=feature/routing-service-config
+      - SPRING_CLOUD_CONFIG_FAIL_FAST=true
+      - SPRING_CLOUD_CONFIG_RETRY_MAX_ATTEMPTS=20
+      - SPRING_NEO4J_URI=bolt://neo4j:7687
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - SPRING_DATA_REDIS_HOST=redis
+      - SPRING_NEO4J_AUTHENTICATION_USERNAME=${NEO4J_USERNAME}
+      - SPRING_NEO4J_AUTHENTICATION_PASSWORD=${NEO4J_PASSWORD}
+    networks:
+      - hybrid-service-network
+    depends_on:
+      - config-server
+      - discovery-server
+
   optimization-service:
     build: ./optimization-service
     container_name: optimization-service
@@ -280,6 +300,7 @@ services:
       - notification-db
       - config-server
       - discovery-server
+      - elasticsearch
 
   optimization-db:
     image: postgis/postgis:16-3.4
@@ -301,7 +322,7 @@ services:
     networks:
       - hybrid-service-network
   neo4j:
-    image: neo4j:5.26-community
+    image: neo4j:5.25.1-community
     container_name: neo4j
     restart: unless-stopped
     ports:
@@ -313,8 +334,8 @@ services:
       NEO4J_PLUGINS: '["apoc", "graph-data-science"]'
       NEO4J_dbms_security_procedures_allowlist: 'apoc.*,gds.*'
     volumes:
-      - neo4j-data-optimization-service:/data
-      - ./import:/import
+      - neo4j-data:/data
+      - ./routing-service/import:/import
     healthcheck:
       test: [ "CMD-SHELL", "wget --quiet --tries=1 --spider --header 'Authorization: Basic bmVvNGo6cGFzc3dvcmQ=' http://localhost:7474 || exit 1" ]
       interval: 20s
@@ -434,7 +455,7 @@ services:
 
 volumes:
   es-data:
-  neo4j-data-optimization-service:
+  neo4j-data:
   pg-data-optimization-service:
   pg-data-notification-service:
   pg-data-matchmaking-service:
